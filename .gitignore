@@ -1,0 +1,36 @@
+# 本地数据与运行产物（禁止提交原始教材、解析产物与向量索引）
+/data/
+*.env
+.env
+.env.local
+.env.*.local
+
+# IDE 与系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Java / Maven
+backend/target/
+*.log
+
+# Python / uv
+ai-service/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# 个人论文表格、开题报告、外部参考文献与临时原型（仅保留本机，不上传）
+docs/*.doc
+docs/*.docx
+docs/*.pdf
+docs/prototypes/
+**/.env
+**/.env.*
+!**/.env.example

@@ -1,0 +1,501 @@
+/* CourseMentor「极简石墨白 · 去药丸编辑风」全局 Design Tokens 与组件样式 */
+:root {
+  /* 主交互色（克制石墨黑 + 仅链接与焦点微蓝） */
+  --cm-primary: #18181b;
+  --cm-primary-hover: #27272a;
+  --cm-primary-soft: #f4f4f5;
+  --cm-primary-border: #d4d4d8;
+  --cm-seal: #18181b;
+  --cm-seal-soft: #f4f4f5;
+  --cm-seal-border: #d4d4d8;
+  --cm-accent: #2563eb;
+  --cm-accent-soft: #eff6ff;
+  --cm-success: #16a34a;
+  --cm-success-soft: #f0fdf4;
+  --cm-warning: #d97706;
+  --cm-warning-soft: #fffbeb;
+  --cm-danger: #dc2626;
+  --cm-danger-soft: #fef2f2;
+
+  /* 侧栏：极简 Zinc 浅灰 */
+  --cm-sidebar-bg: #fafafa;
+  --cm-sidebar-surface: #f4f4f5;
+  --cm-sidebar-border: #e4e4e7;
+  --cm-sidebar-text: #3f3f46;
+  --cm-sidebar-muted: #71717a;
+  --cm-sidebar-width: 224px;
+  --cm-sidebar-collapsed: 64px;
+
+  /* 主内容：纯白画布 + 极细分隔线 */
+  --cm-canvas-bg: #fafafa;
+  --cm-surface: #ffffff;
+  --cm-surface-soft: #f4f4f5;
+  --cm-border: #e4e4e7;
+  --cm-border-strong: #d4d4d8;
+
+  /* Zinc 文字层级 */
+  --cm-ink: #09090b;
+  --cm-ink-2: #3f3f46;
+  --cm-muted: #71717a;
+
+  /* 现代无衬线排印 */
+  --cm-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --cm-font-serif: var(--cm-font-sans);
+
+  /* 克制圆角与微投影 */
+  --cm-radius: 10px;
+  --cm-radius-sm: 7px;
+  --cm-shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.03);
+  --cm-shadow: 0 8px 24px -8px rgba(9, 9, 11, 0.08);
+
+  /* Element Plus 变量覆写 */
+  --el-color-primary: #18181b;
+  --el-color-primary-light-3: #3f3f46;
+  --el-color-primary-light-5: #71717a;
+  --el-color-primary-light-7: #a1a1aa;
+  --el-color-primary-light-8: #d4d4d8;
+  --el-color-primary-light-9: #f4f4f5;
+  --el-color-primary-dark-2: #09090b;
+  --el-color-success: #16a34a;
+  --el-color-warning: #d97706;
+  --el-color-danger: #dc2626;
+  --el-color-info: #52525b;
+  --el-border-radius-base: 7px;
+  --el-border-color: #e4e4e7;
+  --el-border-color-light: #f4f4f5;
+  --el-text-color-primary: #09090b;
+  --el-text-color-regular: #3f3f46;
+  --el-text-color-secondary: #71717a;
+  --el-bg-color-page: #fafafa;
+  --el-fill-color-light: #fafafa;
+  --el-font-family: var(--cm-font-sans);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--cm-canvas-bg);
+  color: var(--cm-ink);
+  font-family: var(--el-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--cm-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #1d4ed8;
+}
+
+/* 吸顶极简顶栏与主画布 */
+.cm-topbar {
+  min-height: 54px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cm-border);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.cm-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cm-topbar-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--cm-ink);
+  letter-spacing: -0.02em;
+}
+
+.cm-topbar-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--cm-muted);
+}
+
+.cm-page-body {
+  padding: 20px 24px 44px;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.cm-card {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: var(--cm-radius);
+  padding: 18px 20px;
+  box-shadow: var(--cm-shadow-sm);
+}
+
+.cm-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.cm-section-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--cm-ink);
+  letter-spacing: -0.015em;
+}
+
+.cm-section-desc {
+  margin: 3px 0 0;
+  font-size: 12.8px;
+  color: var(--cm-muted);
+}
+
+/* 石墨黑极简品牌标 */
+.cm-brand-mark,
+.cm-seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #18181b;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* 6px 极简圆点状态标（替代满屏彩框胶囊） */
+.cm-dot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cm-ink-2);
+  white-space: nowrap;
+}
+
+.cm-dot-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #a1a1aa;
+}
+
+.cm-dot-badge.success { color: #166534; }
+.cm-dot-badge.success i { background: var(--cm-success); }
+.cm-dot-badge.warning { color: #92400e; }
+.cm-dot-badge.warning i { background: var(--cm-warning); }
+.cm-dot-badge.danger { color: #991b1b; }
+.cm-dot-badge.danger i { background: var(--cm-danger); }
+.cm-dot-badge.primary { color: #1d4ed8; }
+.cm-dot-badge.primary i { background: var(--cm-accent); }
+.cm-dot-badge.muted { color: var(--cm-muted); }
+.cm-dot-badge.muted i { background: #a1a1aa; }
+
+/* 极简纯文本分隔元数据行 */
+.cm-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--cm-muted);
+}
+
+/* Element Plus 轻量黑白灰极简覆写 */
+.el-table {
+  --el-table-header-bg-color: #fafafa;
+  --el-table-header-text-color: #52525b;
+  --el-table-border-color: #f4f4f5;
+  --el-table-tr-bg-color: #ffffff;
+  --el-table-row-hover-bg-color: #fafafa;
+  border-radius: 8px;
+}
+
+.el-table--border .el-table__inner-wrapper::after,
+.el-table--border::before,
+.el-table--border::after {
+  background-color: transparent !important;
+}
+
+.el-table--border td.el-table__cell,
+.el-table--border th.el-table__cell {
+  border-right: 0 !important;
+}
+
+.el-button--primary.is-link,
+.el-button--primary.is-text {
+  --el-button-text-color: #2563eb;
+  --el-button-hover-link-text-color: #1d4ed8;
+}
+
+.el-tag {
+  border-color: transparent !important;
+  font-weight: 500;
+}
+
+.el-dialog,
+.el-drawer {
+  border-radius: 12px;
+  --el-bg-color: var(--cm-surface);
+}
+
+.el-segmented {
+  --el-segmented-bg-color: #f4f4f5;
+  --el-segmented-item-selected-bg-color: #ffffff;
+  --el-segmented-item-selected-color: #09090b;
+  --el-segmented-color: #71717a;
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.el-segmented .el-segmented__item-selected {
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.08);
+  border-radius: 6px;
+}
+
+/* AI 回答安全 Markdown 与 KaTeX 富文本排版样式 */
+.cm-markdown {
+  color: var(--cm-ink);
+  font-size: 13.8px;
+  line-height: 1.72;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cm-markdown > *:first-child { margin-top: 0; }
+.cm-markdown > *:last-child { margin-bottom: 0; }
+
+.cm-markdown h1,
+.cm-markdown h2,
+.cm-markdown h3,
+.cm-markdown h4 {
+  margin: 12px 0 6px;
+  font-weight: 700;
+  color: var(--cm-ink);
+  line-height: 1.4;
+}
+
+.cm-markdown h1 { font-size: 16.5px; }
+.cm-markdown h2 { font-size: 15px; }
+.cm-markdown h3,
+.cm-markdown h4 { font-size: 14px; }
+
+.cm-markdown p { margin: 0 0 8px; }
+
+.cm-markdown ul,
+.cm-markdown ol {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+
+.cm-markdown li { margin-bottom: 4px; }
+
+.cm-markdown blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--cm-border-strong);
+  background: #fafafa;
+  color: var(--cm-ink-2);
+  border-radius: 0 6px 6px 0;
+}
+
+.cm-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  background: #f4f4f5;
+  color: #18181b;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.cm-markdown pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #18181b;
+  color: #f4f4f5;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cm-markdown .cm-code-block {
+  margin: 10px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #27272a;
+  background: #18181b;
+}
+
+.cm-markdown .cm-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: #27272a;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.cm-markdown .cm-code-lang {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cm-markdown .cm-code-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cm-markdown .cm-code-btn {
+  border: 1px solid #3f3f46;
+  background: #18181b;
+  color: #e4e4e7;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.cm-markdown .cm-code-btn:hover {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+.cm-markdown .cm-code-block pre {
+  margin: 0;
+  border-radius: 0;
+}
+
+.cm-markdown .cm-heading-target {
+  background: var(--cm-primary-soft);
+  border-left: 3px solid var(--cm-primary);
+  padding: 3px 8px;
+  border-radius: 0 6px 6px 0;
+  transition: background-color 0.4s ease;
+}
+
+.cm-markdown .cm-quote-target {
+  background: #fef9c3;
+  border-left: 3px solid #d97706;
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  transition: background-color 0.4s ease;
+}
+
+.cm-markdown pre.cm-quote-target,
+.cm-markdown tr.cm-quote-target {
+  padding: 0;
+  outline: 2px solid #f59e0b;
+}
+
+.cm-markdown .cm-quote-mark {
+  background: #fde047;
+  color: #18181b;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+.cm-markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .cm-markdown .cm-code-block pre {
+    padding: 10px;
+  }
+
+  .cm-markdown pre code {
+    font-size: 12px;
+  }
+}
+
+.cm-markdown .md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 10px 0;
+  border: 1px solid var(--cm-border);
+  border-radius: 8px;
+  background: var(--cm-surface);
+}
+
+.cm-markdown .md-table-wrap table {
+  width: max(100%, 420px);
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 12.8px;
+}
+
+.cm-markdown th,
+.cm-markdown td {
+  border: 1px solid var(--cm-border);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cm-markdown th {
+  background: #fafafa;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cm-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 2px;
+  margin: 8px 0;
+}
+
+.el-overlay,
+.el-overlay-message-box {
+  z-index: 3000 !important;
+}
+
+.el-message-box__message,
+.el-message-box__message p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

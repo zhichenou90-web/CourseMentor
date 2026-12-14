@@ -1,0 +1,140 @@
+{
+  "courseTitle": "Python 程序设计基础",
+  "courseCode": "CS-PY101",
+  "pythonVersion": "3.12+",
+  "targetAudience": "面向零基础计算机学习者、高校程序设计课程学生及转岗自学开发者",
+  "learningObjectives": [
+    "掌握 Python 3.12+ 核心语法、数据类型、流程控制与内置组合数据结构",
+    "理解对象引用模型、函数作用域、模块化组织、文件持久化与异常处理机制",
+    "掌握面向对象编程、迭代器与生成器、类型注解等现代 Python 工程特性",
+    "熟练运用常用标准库并具备编写结构清晰、可测试命令行程序的能力"
+  ],
+  "chapters": [
+    {
+      "chapterId": 1,
+      "title": "第1章 Python 基础与开发环境",
+      "knowledgePoints": [
+        { "knowledgePointId": 101, "title": "Python 语言概述与核心特性" },
+        { "knowledgePointId": 102, "title": "开发环境搭建与运行方式" },
+        { "knowledgePointId": 103, "title": "基本语法规范、缩进与注释" },
+        { "knowledgePointId": 104, "title": "标准输入与输出" }
+      ]
+    },
+    {
+      "chapterId": 2,
+      "title": "第2章 变量、基本数据类型与运算符",
+      "knowledgePoints": [
+        { "knowledgePointId": 201, "title": "变量赋值、动态类型与对象引用模型" },
+        { "knowledgePointId": 202, "title": "数值类型与布尔类型" },
+        { "knowledgePointId": 203, "title": "字符串基础与常用操作" },
+        { "knowledgePointId": 204, "title": "字符串格式化详解" },
+        { "knowledgePointId": 205, "title": "类型转换与运算符体系" }
+      ]
+    },
+    {
+      "chapterId": 3,
+      "title": "第3章 流程控制结构",
+      "knowledgePoints": [
+        { "knowledgePointId": 301, "title": "条件分支语句" },
+        { "knowledgePointId": 302, "title": "结构模式匹配 match-case" },
+        { "knowledgePointId": 303, "title": "循环结构" },
+        { "knowledgePointId": 304, "title": "循环控制与 else 子句" }
+      ]
+    },
+    {
+      "chapterId": 4,
+      "title": "第4章 内置组合数据结构",
+      "knowledgePoints": [
+        { "knowledgePointId": 401, "title": "列表 list 与常用操作" },
+        { "knowledgePointId": 402, "title": "元组 tuple 与序列解包" },
+        { "knowledgePointId": 403, "title": "字典 dict 与哈希映射操作" },
+        { "knowledgePointId": 404, "title": "集合 set 与集合运算" },
+        { "knowledgePointId": 405, "title": "推导式与深浅拷贝机制" }
+      ]
+    },
+    {
+      "chapterId": 5,
+      "title": "第5章 函数与作用域",
+      "knowledgePoints": [
+        { "knowledgePointId": 501, "title": "函数的定义、调用与返回值" },
+        { "knowledgePointId": 502, "title": "参数传递机制与参数类型" },
+        { "knowledgePointId": 503, "title": "变量作用域与 LEGB 查找规则" },
+        { "knowledgePointId": 504, "title": "匿名函数与高阶函数工具" },
+        { "knowledgePointId": 505, "title": "闭包、递归与装饰器基础" }
+      ]
+    },
+    {
+      "chapterId": 6,
+      "title": "第6章 模块、包与工程组织",
+      "knowledgePoints": [
+        { "knowledgePointId": 601, "title": "模块的概念与导入机制" },
+        { "knowledgePointId": 602, "title": "主模块入口与脚本模块化" },
+        { "knowledgePointId": 603, "title": "包结构与导入规范" },
+        { "knowledgePointId": 604, "title": "虚拟环境与第三方包管理" }
+      ]
+    },
+    {
+      "chapterId": 7,
+      "title": "第7章 文件读写与数据持久化",
+      "knowledgePoints": [
+        { "knowledgePointId": 701, "title": "文件打开模式、编码与上下文管理器" },
+        { "knowledgePointId": 702, "title": "文本与二进制文件读写" },
+        { "knowledgePointId": 703, "title": "路径操作与文件系统管理" },
+        { "knowledgePointId": 704, "title": "结构化数据格式读写 JSON 与 CSV" }
+      ]
+    },
+    {
+      "chapterId": 8,
+      "title": "第8章 错误与异常处理",
+      "knowledgePoints": [
+        { "knowledgePointId": 801, "title": "语法错误与内置异常继承体系" },
+        { "knowledgePointId": 802, "title": "异常捕获与完整执行流程" },
+        { "knowledgePointId": 803, "title": "主动抛出异常与自定义异常类" },
+        { "knowledgePointId": 804, "title": "断言 assert 与防御性编程" }
+      ]
+    },
+    {
+      "chapterId": 9,
+      "title": "第9章 面向对象编程 OOP",
+      "knowledgePoints": [
+        { "knowledgePointId": 901, "title": "类与对象基础" },
+        { "knowledgePointId": 902, "title": "封装、访问约定与 property 属性" },
+        { "knowledgePointId": 903, "title": "继承、方法重写与多态" },
+        { "knowledgePointId": 904, "title": "类方法、静态方法与数据类" },
+        { "knowledgePointId": 905, "title": "常用魔术方法与 Python 数据模型" }
+      ]
+    },
+    {
+      "chapterId": 10,
+      "title": "第10章 迭代器、生成器与现代 Python 特性",
+      "knowledgePoints": [
+        { "knowledgePointId": 1001, "title": "可迭代对象与迭代器协议" },
+        { "knowledgePointId": 1002, "title": "生成器函数与生成器表达式" },
+        { "knowledgePointId": 1003, "title": "上下文管理器协议与 contextlib" },
+        { "knowledgePointId": 1004, "title": "类型注解与静态类型检查基础" },
+        { "knowledgePointId": 1005, "title": "常用高阶容器与迭代工具" }
+      ]
+    },
+    {
+      "chapterId": 11,
+      "title": "第11章 常用标准库专题",
+      "knowledgePoints": [
+        { "knowledgePointId": 1101, "title": "数学、精确小数与随机数" },
+        { "knowledgePointId": 1102, "title": "日期与时间处理" },
+        { "knowledgePointId": 1103, "title": "正则表达式与文本匹配 re" },
+        { "knowledgePointId": 1104, "title": "日志记录与命令行参数" },
+        { "knowledgePointId": 1105, "title": "单元测试与程序调试基础" }
+      ]
+    },
+    {
+      "chapterId": 12,
+      "title": "第12章 综合项目实战与进阶指南",
+      "knowledgePoints": [
+        { "knowledgePointId": 1201, "title": "综合实战：命令行学习任务与成绩管理工具" },
+        { "knowledgePointId": 1202, "title": "Python 常见易错点与避坑全景总结" },
+        { "knowledgePointId": 1203, "title": "内置数据结构时间复杂度速查" },
+        { "knowledgePointId": 1204, "title": "后续进阶学习路线图" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+server:
+  servlet:
+    session:
+      tracking-modes: cookie
+      timeout: ${SESSION_TIMEOUT:30m}
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  application:
+    name: course-mentor-backend
+  mail:
+    host: ${ACCOUNT_SMTP_HOST:127.0.0.1}
+    port: ${ACCOUNT_SMTP_PORT:1025}
+    username: ${ACCOUNT_SMTP_USERNAME:}
+    password: ${ACCOUNT_SMTP_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      "[mail.smtp.auth]": ${ACCOUNT_SMTP_AUTH:false}
+      "[mail.smtp.starttls.enable]": ${ACCOUNT_SMTP_STARTTLS:false}
+      "[mail.smtp.starttls.required]": ${ACCOUNT_SMTP_STARTTLS:false}
+      "[mail.smtp.ssl.enable]": ${ACCOUNT_SMTP_SSL:false}
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 8000
+      "[mail.smtp.timeout]": 8000
+      "[mail.smtp.writetimeout]": 8000
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 128MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/course_mentor?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  document-jobs:
+    enabled: ${DOCUMENT_JOBS_ENABLED:true}
+    poll-ms: ${DOCUMENT_JOB_POLL_MS:2000}
+    lease-seconds: ${DOCUMENT_JOB_LEASE_SECONDS:300}
+    index-lease-seconds: ${DOCUMENT_INDEX_LEASE_SECONDS:600}
+  account-mail:
+    enabled: ${ACCOUNT_MAIL_ENABLED:false}
+    secret: ${ACCOUNT_MAIL_SECRET:}
+    from: ${ACCOUNT_MAIL_FROM:no-reply@coursementor.test}
+    dev-log-enabled: ${ACCOUNT_MAIL_DEV_LOG:false}
+  storage:
+    data-root: ${DATA_ROOT_DIR:../data}
+  ai:
+    base-url: ${AI_SERVICE_BASE_URL:http://127.0.0.1:8001}
+    outbound-token: ${SPRING_TO_AI_TOKEN:}
+    connect-timeout-ms: 3000
+    read-timeout-ms: 10000
+  internal-auth:
+    inbound-token: ${AI_TO_SPRING_TOKEN:}
+  rate-limit:
+    login-account-max-attempts: ${LOGIN_RATE_LIMIT_ACCOUNT_MAX:10}
+    login-ip-max-attempts: ${LOGIN_RATE_LIMIT_IP_MAX:30}
+    login-window-seconds: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:300}
+    ai-user-max-requests: ${AI_RATE_LIMIT_USER_MAX:20}
+    ai-user-window-seconds: ${AI_RATE_LIMIT_USER_WINDOW_SECONDS:60}
+    ai-max-concurrent: ${AI_MAX_CONCURRENT:12}
+    ai-stream-pool-size: ${AI_STREAM_POOL_SIZE:16}

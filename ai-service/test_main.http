@@ -1,0 +1,4 @@
+# 在 IDE 的私有 HTTP 环境中配置 inboundToken，对应 INBOUND_SERVICE_TOKEN。
+GET http://127.0.0.1:8001/internal/v1/health
+Authorization: Bearer {{inboundToken}}
+Accept: application/json
